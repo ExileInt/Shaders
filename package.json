@@ -1,0 +1,10 @@
+{
+  "name": "com.ExileInt.hlsl-shaders",
+  "version": "0.1.0",
+  "displayName": "HLSL Shaders",
+  "description": "Hand-written HLSL shaders for the Universal Render Pipeline.",
+  "unity": "6000.7",
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.7.0"
+  }
+}
