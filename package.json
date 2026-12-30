@@ -1,5 +1,6 @@
 {
-  "name": "com.ExileInt.hlsl-shaders",
+  "author": "ExileInt",
+  "name": "com.exileint.hlsl-shaders",
   "version": "0.1.0",
   "displayName": "HLSL Shaders",
   "description": "Hand-written HLSL shaders for the Universal Render Pipeline.",
