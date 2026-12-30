@@ -10,6 +10,7 @@ Shader "Learn/Dissolve"
     	_HeightMin ("Height Min", Float) = -0.5
     	_HeightMax ("Height Max", Float) = 0.5
     	_NoiseStrength ("Noise Strength", Range(0, 1)) = 0.1
+        _Direction ("Direction", Vector) = (0, 1, 0, 0)
     }
 
     SubShader
@@ -29,6 +30,7 @@ Shader "Learn/Dissolve"
 	        float _HeightMin;
 			float _HeightMax;
 			float _NoiseStrength;
+            float4 _Direction;
         CBUFFER_END
         float CellHash(float3 p)
         {
@@ -50,12 +52,13 @@ Shader "Learn/Dissolve"
             return lerp(lerp(x00, x10, f.y), lerp(x01, x11, f.y), f.z);
         }
         float GetDissolve(float3 positionOS)
-		{
-		    float height = (positionOS.y - _HeightMin) / (_HeightMax - _HeightMin);
-		    float noise = ValueNoise(positionOS * _NoiseScale);
-		    float pattern = lerp(height, noise, _NoiseStrength);
-		    return pattern - lerp(-_EdgeWidth, 1.0, _Amount);
-		}
+        {
+            float position = dot(positionOS, normalize(_Direction.xyz));
+            float height = (position - _HeightMin) / (_HeightMax - _HeightMin);
+            float noise = ValueNoise(positionOS * _NoiseScale);
+            float pattern = lerp(height, noise, _NoiseStrength);
+            return pattern - lerp(-_EdgeWidth, 1.0, _Amount);
+        }
         ENDHLSL
 
         Pass

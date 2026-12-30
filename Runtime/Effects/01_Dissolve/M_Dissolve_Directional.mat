@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_Dissolve
+  m_Name: M_Dissolve_Directional
   m_Shader: {fileID: 4800000, guid: 818ee94da4153444ba90f054776d21dd, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -25,14 +25,15 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Amount: 0.422
+    - _Amount: 0
     - _EdgeWidth: 0.133
-    - _HeightMax: 1
-    - _HeightMin: -0.8
+    - _HeightMax: 0.5
+    - _HeightMin: -0.5
     - _NoiseScale: 4.7
     - _NoiseStrength: 0.1
     m_Colors:
     - _BaseColor: {r: 0.19999996, g: 0.5, b: 0.9, a: 1}
+    - _Direction: {r: 0, g: 1, b: 0, a: 0}
     - _EdgeColor: {r: 4, g: 1.2, b: 0.2, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
